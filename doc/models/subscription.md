@@ -101,7 +101,7 @@ $subscription = SubscriptionBuilder::init()
     ->createdOn(DateTimeHelper::fromRfc3339DateTime('2024-06-26T01:51:28.627023Z'))
     ->threeDs(
         SubscriptionThreeDsBuilder::init()
-            ->mode(SubscriptionThreeDsMode::NORMAL)
+            ->mode(SubscriptionThreeDsMode::FORCE)
             ->redirectEndpoint('redirect_endpoint8')
             ->redirectId('000023a4-0000-0000-0000-000000000000')
             ->additionalProperty('exampleAdditionalProperty', ApiHelper::deserialize('{"key1":"val1","key2":"val2"}'))

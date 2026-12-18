@@ -19,7 +19,6 @@ use UnivaPay\Models\CheckoutInfo;
 use UnivaPay\Models\CheckoutInstallmentsConfiguration;
 use UnivaPay\Models\CheckoutOnlineConfiguration;
 use UnivaPay\Models\CheckoutPaidyConfiguration;
-use UnivaPay\Models\CheckoutQrScanConfiguration;
 use UnivaPay\Models\CheckoutSubscriptionConfiguration;
 use UnivaPay\Models\CheckoutSubscriptionPlanConfiguration;
 use UnivaPay\Models\CheckoutSupportedBrand;
@@ -136,17 +135,6 @@ class CheckoutInfoBuilder
     public function checkoutConfiguration(?CheckoutEcConfiguration $value): self
     {
         $this->instance->setCheckoutConfiguration($value);
-        return $this;
-    }
-
-    /**
-     * Sets qr scan configuration field.
-     *
-     * @param CheckoutQrScanConfiguration|null $value
-     */
-    public function qrScanConfiguration(?CheckoutQrScanConfiguration $value): self
-    {
-        $this->instance->setQrScanConfiguration($value);
         return $this;
     }
 

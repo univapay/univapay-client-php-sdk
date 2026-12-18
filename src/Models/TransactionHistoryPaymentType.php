@@ -21,10 +21,6 @@ class TransactionHistoryPaymentType
 {
     public const CARD = 'card';
 
-    public const QR_SCAN = 'qr_scan';
-
-    public const QR_MERCHANT = 'qr_merchant';
-
     public const KONBINI = 'konbini';
 
     public const APPLE_PAY = 'apple_pay';
@@ -35,16 +31,8 @@ class TransactionHistoryPaymentType
 
     public const BANK_TRANSFER = 'bank_transfer';
 
-    private const _ALL_VALUES = [
-        self::CARD,
-        self::QR_SCAN,
-        self::QR_MERCHANT,
-        self::KONBINI,
-        self::APPLE_PAY,
-        self::PAIDY,
-        self::ONLINE,
-        self::BANK_TRANSFER
-    ];
+    private const _ALL_VALUES =
+        [self::CARD, self::KONBINI, self::APPLE_PAY, self::PAIDY, self::ONLINE, self::BANK_TRANSFER];
 
     /**
      * Ensures that all the given values are present in this Enum.

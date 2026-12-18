@@ -95,12 +95,6 @@ if ($apiResponse->isSuccess()) {
       "match_amount": true,
       "expiration": "P7D"
     },
-    "qr_scan_configuration": {
-      "enabled": true,
-      "forbidden_qr_scan_gateways": [
-        "wechat"
-      ]
-    },
     "convenience_configuration": {
       "enabled": true,
       "expiration": "P3D"

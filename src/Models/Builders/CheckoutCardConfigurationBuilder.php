@@ -250,17 +250,6 @@ class CheckoutCardConfigurationBuilder
     }
 
     /**
-     * Sets three ds skip enabled field.
-     *
-     * @param bool|null $value
-     */
-    public function threeDsSkipEnabled(?bool $value): self
-    {
-        $this->instance->setThreeDsSkipEnabled($value);
-        return $this;
-    }
-
-    /**
      * Sets three ds phone number required field.
      *
      * @param bool|null $value

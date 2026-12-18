@@ -21,7 +21,6 @@ Merchant/store checkout configuration: enabled payment methods and their limits,
 | `installmentsConfiguration` | [`?CheckoutInstallmentsConfiguration`](../../doc/models/checkout-installments-configuration.md) | Optional | Installment plan configuration applied to checkout. | getInstallmentsConfiguration(): ?CheckoutInstallmentsConfiguration | setInstallmentsConfiguration(?CheckoutInstallmentsConfiguration installmentsConfiguration): void |
 | `subscriptionPlanConfiguration` | [`?CheckoutSubscriptionPlanConfiguration`](../../doc/models/checkout-subscription-plan-configuration.md) | Optional | Univapay-side subscription plan configuration applied to checkout. | getSubscriptionPlanConfiguration(): ?CheckoutSubscriptionPlanConfiguration | setSubscriptionPlanConfiguration(?CheckoutSubscriptionPlanConfiguration subscriptionPlanConfiguration): void |
 | `checkoutConfiguration` | [`?CheckoutEcConfiguration`](../../doc/models/checkout-ec-configuration.md) | Optional | EC checkout feature toggles for hosted email receipts and product line items. | getCheckoutConfiguration(): ?CheckoutEcConfiguration | setCheckoutConfiguration(?CheckoutEcConfiguration checkoutConfiguration): void |
-| `qrScanConfiguration` | [`?CheckoutQrScanConfiguration`](../../doc/models/checkout-qr-scan-configuration.md) | Optional | QR-scan (CPM) payment settings applied to checkout. | getQrScanConfiguration(): ?CheckoutQrScanConfiguration | setQrScanConfiguration(?CheckoutQrScanConfiguration qrScanConfiguration): void |
 | `convenienceConfiguration` | [`?CheckoutConvenienceConfiguration`](../../doc/models/checkout-convenience-configuration.md) | Optional | Convenience-store (konbini) payment settings applied to checkout. | getConvenienceConfiguration(): ?CheckoutConvenienceConfiguration | setConvenienceConfiguration(?CheckoutConvenienceConfiguration convenienceConfiguration): void |
 | `paidyConfiguration` | [`?CheckoutPaidyConfiguration`](../../doc/models/checkout-paidy-configuration.md) | Optional | Paidy payment feature toggle. | getPaidyConfiguration(): ?CheckoutPaidyConfiguration | setPaidyConfiguration(?CheckoutPaidyConfiguration paidyConfiguration): void |
 | `paidyPublicKey` | `?string` | Optional | Public key used to initialize the Paidy widget. `null` when Paidy is not configured for this store. | getPaidyPublicKey(): ?string | setPaidyPublicKey(?string paidyPublicKey): void |
@@ -71,7 +70,6 @@ $checkoutInfo = CheckoutInfoBuilder::init()
                 ->paymentType(CheckoutPaymentType::CARD)
                 ->brand('visa')
                 ->cardBrand('visa')
-                ->qrBrand('qr_brand4')
                 ->onlineBrand('online_brand2')
                 ->dynamicInfo(false)
                 ->supportAuthCapture(true)
@@ -85,28 +83,6 @@ $checkoutInfo = CheckoutInfoBuilder::init()
                 )
                 ->cvvAuth(false)
                 ->installmentCapable(true)
-                ->mcpCapable(false)
-                ->mcpOnly(false)
-                ->additionalProperty('exampleAdditionalProperty', ApiHelper::deserialize('{"key1":"val1","key2":"val2"}'))
-                ->build(),
-            CheckoutSupportedBrandBuilder::init()
-                ->paymentType(CheckoutPaymentType::QR_MERCHANT)
-                ->brand('alipay_merchant_qr')
-                ->cardBrand('card_brand4')
-                ->qrBrand('alipay_merchant_qr')
-                ->onlineBrand('online_brand2')
-                ->dynamicInfo(false)
-                ->supportAuthCapture(false)
-                ->requiresFullName(false)
-                ->requiresCvv(false)
-                ->countriesAllowed(
-                    null
-                )
-                ->supportedCurrencies(
-                    null
-                )
-                ->cvvAuth(false)
-                ->installmentCapable(false)
                 ->mcpCapable(false)
                 ->mcpOnly(false)
                 ->additionalProperty('exampleAdditionalProperty', ApiHelper::deserialize('{"key1":"val1","key2":"val2"}'))

@@ -36,7 +36,6 @@ use UnivaPay\Models\Builders\MerchantWebhookInstallmentPlanConfigurationBuilder;
 use UnivaPay\Models\Builders\CardProcessorInstallmentConfigBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookCardBrandPercentFeesBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookCardConfigurationBuilder;
-use UnivaPay\Models\Builders\MerchantWebhookQrScanConfigurationBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookConvenienceConfigurationBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookPaidyConfigurationBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookOnlineConfigurationBuilder;
@@ -145,16 +144,6 @@ $store = StoreBuilder::init()
                     ->debitEnabled(true)
                     ->prepaidEnabled(false)
                     ->threeDsRequired(true)
-                    ->build()
-            )
-            ->qrScanConfiguration(
-                MerchantWebhookQrScanConfigurationBuilder::init()
-                    ->enabled(true)
-                    ->forbiddenQrScanGateways(
-                        [
-                            'wechat'
-                        ]
-                    )
                     ->build()
             )
             ->convenienceConfiguration(

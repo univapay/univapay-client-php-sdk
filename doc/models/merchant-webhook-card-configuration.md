@@ -27,7 +27,6 @@ Card payment settings.
 | `onlyDirectCurrency` | `?bool` | Optional | Limits card processing to direct-settlement currencies only. | getOnlyDirectCurrency(): ?bool | setOnlyDirectCurrency(?bool onlyDirectCurrency): void |
 | `threeDsRequired` | `?bool` | Optional | Requires 3-D Secure for eligible card flows. | getThreeDsRequired(): ?bool | setThreeDsRequired(?bool threeDsRequired): void |
 | `threeDsAddressRequired` | `?bool` | Optional | Requires billing address data when running 3-D Secure. | getThreeDsAddressRequired(): ?bool | setThreeDsAddressRequired(?bool threeDsAddressRequired): void |
-| `threeDsSkipEnabled` | `?bool` | Optional | Allows privileged callers to request 3-D Secure skip mode. | getThreeDsSkipEnabled(): ?bool | setThreeDsSkipEnabled(?bool threeDsSkipEnabled): void |
 | `allowDirectTokenCreation` | `?bool` | Optional | Allows direct card token creation without hosted capture flows. | getAllowDirectTokenCreation(): ?bool | setAllowDirectTokenCreation(?bool allowDirectTokenCreation): void |
 | `threeDsPhoneNumberRequired` | `?bool` | Optional | Requires a phone number when running 3-D Secure. | getThreeDsPhoneNumberRequired(): ?bool | setThreeDsPhoneNumberRequired(?bool threeDsPhoneNumberRequired): void |
 | `additionalProperties` | `array<string, array>` | Optional | - | findAdditionalProperty(string key): array | additionalProperty(string key, array value): void |

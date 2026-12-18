@@ -34,7 +34,7 @@ class TokenWebhookEvent implements \JsonSerializable
     private $event;
 
     /**
-     * @var CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken|QrScanTransactionToken|QrMerchantTransactionToken|null
+     * @var CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken|null
      */
     private $data;
 
@@ -100,7 +100,7 @@ class TokenWebhookEvent implements \JsonSerializable
      * Stored transaction token resource. `payment_type` discriminates which variant applies — and
      * therefore the concrete shape of `data` — per the mapping above.
      *
-     * @return CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken|QrScanTransactionToken|QrMerchantTransactionToken|null
+     * @return CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken|null
      */
     public function getData()
     {
@@ -113,9 +113,9 @@ class TokenWebhookEvent implements \JsonSerializable
      * therefore the concrete shape of `data` — per the mapping above.
      *
      * @maps data
-     * @mapsBy anyOf(oneOf{paymentType2}(CardTransactionToken{card2},KonbiniTransactionToken{konbini2},OnlineTransactionToken{online2},BankTransferTransactionToken{bankTransfer2},PaidyTransactionToken{paidy2},QrScanTransactionToken{qrScan2},QrMerchantTransactionToken{qrMerchant2}),null)
+     * @mapsBy anyOf(oneOf{paymentType2}(CardTransactionToken{card2},KonbiniTransactionToken{konbini2},OnlineTransactionToken{online2},BankTransferTransactionToken{bankTransfer2},PaidyTransactionToken{paidy2}),null)
      *
-     * @param CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken|QrScanTransactionToken|QrMerchantTransactionToken|null $data
+     * @param CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken|null $data
      */
     public function setData($data): void
     {
@@ -220,8 +220,7 @@ class TokenWebhookEvent implements \JsonSerializable
                     $this->data,
                     'anyOf(oneOf{paymentType2}(CardTransactionToken{card2},KonbiniTransactionToken{ko' .
                     'nbini2},OnlineTransactionToken{online2},BankTransferTransactionToken{bankTransfe' .
-                    'r2},PaidyTransactionToken{paidy2},QrScanTransactionToken{qrScan2},QrMerchantTran' .
-                    'sactionToken{qrMerchant2}),null)'
+                    'r2},PaidyTransactionToken{paidy2}),null)'
                 );
         }
         if (isset($this->createdOn)) {

@@ -37,11 +37,6 @@ class CheckoutSupportedBrand implements \JsonSerializable
     /**
      * @var string|null
      */
-    private $qrBrand;
-
-    /**
-     * @var string|null
-     */
     private $onlineBrand;
 
     /**
@@ -119,14 +114,11 @@ class CheckoutSupportedBrand implements \JsonSerializable
      * Returns Brand.
      * Brand identifier for `payment_type`. For `card` and `apple_pay`, one of the common `CardBrand`
      * values (`visa`, `mastercard`, `american_express`, `maestro`, `discover`, `jcb`, `diners_club`,
-     * `private_label`, `unionpay`) or an `unmapped_<raw value>` fallback. For `qr_scan`, a QR-CPM brand (e.
-     * g. `pay_pay`, `we_chat`, `qq`, `line_pay`, `au_pay`, `alipay_china`). For `qr_merchant`, a QR-MPM
-     * brand (e.g. `rakuten_pay_merchant`, `alipay_merchant_qr`, `pay_pay_merchant`, `d_barai_mpm`,
-     * `we_chat_mpm`). For `online`, an online-redirect brand (e.g. `alipay_online`, `pay_pay_online`,
-     * `we_chat_online`, `d_barai_online`, `kakaopay`). For `konbini`, a convenience-store brand (e.g.
-     * `seven_eleven`, `family_mart`, `lawson`). For `paidy` and `bank_transfer`, the payment type's own
-     * identifier. The full brand catalogue is large and gateway-dependent — treat this as an open string,
-     * not a fixed set.
+     * `private_label`, `unionpay`) or an `unmapped_<raw value>` fallback. For `online`, an online-redirect
+     * brand (e.g. `alipay_online`, `pay_pay_online`, `we_chat_online`, `d_barai_online`, `kakaopay`). For
+     * `konbini`, a convenience-store brand (e.g. `seven_eleven`, `family_mart`, `lawson`). For `paidy` and
+     * `bank_transfer`, the payment type's own identifier. The full brand catalogue is large and gateway-
+     * dependent — treat this as an open string, not a fixed set.
      */
     public function getBrand(): ?string
     {
@@ -137,14 +129,11 @@ class CheckoutSupportedBrand implements \JsonSerializable
      * Sets Brand.
      * Brand identifier for `payment_type`. For `card` and `apple_pay`, one of the common `CardBrand`
      * values (`visa`, `mastercard`, `american_express`, `maestro`, `discover`, `jcb`, `diners_club`,
-     * `private_label`, `unionpay`) or an `unmapped_<raw value>` fallback. For `qr_scan`, a QR-CPM brand (e.
-     * g. `pay_pay`, `we_chat`, `qq`, `line_pay`, `au_pay`, `alipay_china`). For `qr_merchant`, a QR-MPM
-     * brand (e.g. `rakuten_pay_merchant`, `alipay_merchant_qr`, `pay_pay_merchant`, `d_barai_mpm`,
-     * `we_chat_mpm`). For `online`, an online-redirect brand (e.g. `alipay_online`, `pay_pay_online`,
-     * `we_chat_online`, `d_barai_online`, `kakaopay`). For `konbini`, a convenience-store brand (e.g.
-     * `seven_eleven`, `family_mart`, `lawson`). For `paidy` and `bank_transfer`, the payment type's own
-     * identifier. The full brand catalogue is large and gateway-dependent — treat this as an open string,
-     * not a fixed set.
+     * `private_label`, `unionpay`) or an `unmapped_<raw value>` fallback. For `online`, an online-redirect
+     * brand (e.g. `alipay_online`, `pay_pay_online`, `we_chat_online`, `d_barai_online`, `kakaopay`). For
+     * `konbini`, a convenience-store brand (e.g. `seven_eleven`, `family_mart`, `lawson`). For `paidy` and
+     * `bank_transfer`, the payment type's own identifier. The full brand catalogue is large and gateway-
+     * dependent — treat this as an open string, not a fixed set.
      *
      * @maps brand
      */
@@ -171,26 +160,6 @@ class CheckoutSupportedBrand implements \JsonSerializable
     public function setCardBrand(?string $cardBrand): void
     {
         $this->cardBrand = $cardBrand;
-    }
-
-    /**
-     * Returns Qr Brand.
-     * Legacy alias of `brand`. Present only when `payment_type` is `qr_merchant`.
-     */
-    public function getQrBrand(): ?string
-    {
-        return $this->qrBrand;
-    }
-
-    /**
-     * Sets Qr Brand.
-     * Legacy alias of `brand`. Present only when `payment_type` is `qr_merchant`.
-     *
-     * @maps qr_brand
-     */
-    public function setQrBrand(?string $qrBrand): void
-    {
-        $this->qrBrand = $qrBrand;
     }
 
     /**
@@ -458,7 +427,6 @@ class CheckoutSupportedBrand implements \JsonSerializable
                 'paymentType' => $this->paymentType,
                 'brand' => $this->brand,
                 'cardBrand' => $this->cardBrand,
-                'qrBrand' => $this->qrBrand,
                 'onlineBrand' => $this->onlineBrand,
                 'dynamicInfo' => $this->dynamicInfo,
                 'supportAuthCapture' => $this->supportAuthCapture,
@@ -479,7 +447,6 @@ class CheckoutSupportedBrand implements \JsonSerializable
         'payment_type',
         'brand',
         'card_brand',
-        'qr_brand',
         'online_brand',
         'dynamic_info',
         'support_auth_capture',
@@ -547,9 +514,6 @@ class CheckoutSupportedBrand implements \JsonSerializable
         }
         if (isset($this->cardBrand)) {
             $json['card_brand']           = $this->cardBrand;
-        }
-        if (isset($this->qrBrand)) {
-            $json['qr_brand']             = $this->qrBrand;
         }
         if (isset($this->onlineBrand)) {
             $json['online_brand']         = $this->onlineBrand;

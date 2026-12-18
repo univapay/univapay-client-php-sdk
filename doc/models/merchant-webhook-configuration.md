@@ -34,10 +34,8 @@ Merchant configuration object as serialized by the backend.
 | `customerManagementConfiguration` | [`?MerchantWebhookCustomerManagementConfiguration`](../../doc/models/merchant-webhook-customer-management-configuration.md) | Optional | Customer-management defaults. | getCustomerManagementConfiguration(): ?MerchantWebhookCustomerManagementConfiguration | setCustomerManagementConfiguration(?MerchantWebhookCustomerManagementConfiguration customerManagementConfiguration): void |
 | `descriptorProvidedConfiguration` | `?bool` | Optional | Whether statement descriptors can be provided by merchants. | getDescriptorProvidedConfiguration(): ?bool | setDescriptorProvidedConfiguration(?bool descriptorProvidedConfiguration): void |
 | `cardConfiguration` | [`?MerchantWebhookCardConfiguration`](../../doc/models/merchant-webhook-card-configuration.md) | Optional | Card payment settings. | getCardConfiguration(): ?MerchantWebhookCardConfiguration | setCardConfiguration(?MerchantWebhookCardConfiguration cardConfiguration): void |
-| `qrScanConfiguration` | [`?MerchantWebhookQrScanConfiguration`](../../doc/models/merchant-webhook-qr-scan-configuration.md) | Optional | QR scan payment settings. | getQrScanConfiguration(): ?MerchantWebhookQrScanConfiguration | setQrScanConfiguration(?MerchantWebhookQrScanConfiguration qrScanConfiguration): void |
 | `convenienceConfiguration` | [`?MerchantWebhookConvenienceConfiguration`](../../doc/models/merchant-webhook-convenience-configuration.md) | Optional | Convenience-store payment settings. | getConvenienceConfiguration(): ?MerchantWebhookConvenienceConfiguration | setConvenienceConfiguration(?MerchantWebhookConvenienceConfiguration convenienceConfiguration): void |
 | `paidyConfiguration` | [`?MerchantWebhookPaidyConfiguration`](../../doc/models/merchant-webhook-paidy-configuration.md) | Optional | Paidy payment settings. | getPaidyConfiguration(): ?MerchantWebhookPaidyConfiguration | setPaidyConfiguration(?MerchantWebhookPaidyConfiguration paidyConfiguration): void |
-| `qrMerchantConfiguration` | [`?MerchantWebhookQrMerchantConfiguration`](../../doc/models/merchant-webhook-qr-merchant-configuration.md) | Optional | QR merchant payment settings. | getQrMerchantConfiguration(): ?MerchantWebhookQrMerchantConfiguration | setQrMerchantConfiguration(?MerchantWebhookQrMerchantConfiguration qrMerchantConfiguration): void |
 | `onlineConfiguration` | [`?MerchantWebhookOnlineConfiguration`](../../doc/models/merchant-webhook-online-configuration.md) | Optional | Online payment settings. | getOnlineConfiguration(): ?MerchantWebhookOnlineConfiguration | setOnlineConfiguration(?MerchantWebhookOnlineConfiguration onlineConfiguration): void |
 | `bankTransferConfiguration` | [`?MerchantWebhookBankTransferConfiguration`](../../doc/models/merchant-webhook-bank-transfer-configuration.md) | Optional | Bank transfer payment settings. | getBankTransferConfiguration(): ?MerchantWebhookBankTransferConfiguration | setBankTransferConfiguration(?MerchantWebhookBankTransferConfiguration bankTransferConfiguration): void |
 | `platformCredentialsEnabled` | `?bool` | Optional | Whether platform credentials are enabled. | getPlatformCredentialsEnabled(): ?bool | setPlatformCredentialsEnabled(?bool platformCredentialsEnabled): void |
@@ -65,10 +63,8 @@ use UnivaPay\Models\Builders\MerchantWebhookCardBrandPercentFeesBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookSubscriptionConfigurationBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookCustomerManagementConfigurationBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookCardConfigurationBuilder;
-use UnivaPay\Models\Builders\MerchantWebhookQrScanConfigurationBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookConvenienceConfigurationBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookPaidyConfigurationBuilder;
-use UnivaPay\Models\Builders\MerchantWebhookQrMerchantConfigurationBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookOnlineConfigurationBuilder;
 use UnivaPay\Models\Builders\MerchantWebhookBankTransferConfigurationBuilder;
 
@@ -254,16 +250,6 @@ $merchantWebhookConfiguration = MerchantWebhookConfigurationBuilder::init()
             ->allowDirectTokenCreation(false)
             ->build()
     )
-    ->qrScanConfiguration(
-        MerchantWebhookQrScanConfigurationBuilder::init()
-            ->enabled(true)
-            ->forbiddenQrScanGateways(
-                [
-                    'wechat'
-                ]
-            )
-            ->build()
-    )
     ->convenienceConfiguration(
         MerchantWebhookConvenienceConfigurationBuilder::init()
             ->enabled(true)
@@ -272,11 +258,6 @@ $merchantWebhookConfiguration = MerchantWebhookConfigurationBuilder::init()
     )
     ->paidyConfiguration(
         MerchantWebhookPaidyConfigurationBuilder::init()
-            ->enabled(false)
-            ->build()
-    )
-    ->qrMerchantConfiguration(
-        MerchantWebhookQrMerchantConfigurationBuilder::init()
             ->enabled(false)
             ->build()
     )

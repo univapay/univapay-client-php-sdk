@@ -125,11 +125,6 @@ class MerchantWebhookConfiguration implements \JsonSerializable
     private $cardConfiguration;
 
     /**
-     * @var MerchantWebhookQrScanConfiguration|null
-     */
-    private $qrScanConfiguration;
-
-    /**
      * @var MerchantWebhookConvenienceConfiguration|null
      */
     private $convenienceConfiguration;
@@ -138,11 +133,6 @@ class MerchantWebhookConfiguration implements \JsonSerializable
      * @var MerchantWebhookPaidyConfiguration|null
      */
     private $paidyConfiguration;
-
-    /**
-     * @var MerchantWebhookQrMerchantConfiguration|null
-     */
-    private $qrMerchantConfiguration;
 
     /**
      * @var MerchantWebhookOnlineConfiguration|null
@@ -676,26 +666,6 @@ class MerchantWebhookConfiguration implements \JsonSerializable
     }
 
     /**
-     * Returns Qr Scan Configuration.
-     * QR scan payment settings.
-     */
-    public function getQrScanConfiguration(): ?MerchantWebhookQrScanConfiguration
-    {
-        return $this->qrScanConfiguration;
-    }
-
-    /**
-     * Sets Qr Scan Configuration.
-     * QR scan payment settings.
-     *
-     * @maps qr_scan_configuration
-     */
-    public function setQrScanConfiguration(?MerchantWebhookQrScanConfiguration $qrScanConfiguration): void
-    {
-        $this->qrScanConfiguration = $qrScanConfiguration;
-    }
-
-    /**
      * Returns Convenience Configuration.
      * Convenience-store payment settings.
      */
@@ -734,26 +704,6 @@ class MerchantWebhookConfiguration implements \JsonSerializable
     public function setPaidyConfiguration(?MerchantWebhookPaidyConfiguration $paidyConfiguration): void
     {
         $this->paidyConfiguration = $paidyConfiguration;
-    }
-
-    /**
-     * Returns Qr Merchant Configuration.
-     * QR merchant payment settings.
-     */
-    public function getQrMerchantConfiguration(): ?MerchantWebhookQrMerchantConfiguration
-    {
-        return $this->qrMerchantConfiguration;
-    }
-
-    /**
-     * Sets Qr Merchant Configuration.
-     * QR merchant payment settings.
-     *
-     * @maps qr_merchant_configuration
-     */
-    public function setQrMerchantConfiguration(?MerchantWebhookQrMerchantConfiguration $qrMerchantConfiguration): void
-    {
-        $this->qrMerchantConfiguration = $qrMerchantConfiguration;
     }
 
     /**
@@ -892,10 +842,8 @@ class MerchantWebhookConfiguration implements \JsonSerializable
                 'customerManagementConfiguration' => $this->customerManagementConfiguration,
                 'descriptorProvidedConfiguration' => $this->getDescriptorProvidedConfiguration(),
                 'cardConfiguration' => $this->cardConfiguration,
-                'qrScanConfiguration' => $this->qrScanConfiguration,
                 'convenienceConfiguration' => $this->convenienceConfiguration,
                 'paidyConfiguration' => $this->paidyConfiguration,
-                'qrMerchantConfiguration' => $this->qrMerchantConfiguration,
                 'onlineConfiguration' => $this->onlineConfiguration,
                 'bankTransferConfiguration' => $this->bankTransferConfiguration,
                 'platformCredentialsEnabled' => $this->getPlatformCredentialsEnabled(),
@@ -927,10 +875,8 @@ class MerchantWebhookConfiguration implements \JsonSerializable
         'customer_management_configuration',
         'descriptor_provided_configuration',
         'card_configuration',
-        'qr_scan_configuration',
         'convenience_configuration',
         'paidy_configuration',
-        'qr_merchant_configuration',
         'online_configuration',
         'bank_transfer_configuration',
         'platform_credentials_enabled',
@@ -1046,17 +992,11 @@ class MerchantWebhookConfiguration implements \JsonSerializable
         if (isset($this->cardConfiguration)) {
             $json['card_configuration']                  = $this->cardConfiguration;
         }
-        if (isset($this->qrScanConfiguration)) {
-            $json['qr_scan_configuration']               = $this->qrScanConfiguration;
-        }
         if (isset($this->convenienceConfiguration)) {
             $json['convenience_configuration']           = $this->convenienceConfiguration;
         }
         if (isset($this->paidyConfiguration)) {
             $json['paidy_configuration']                 = $this->paidyConfiguration;
-        }
-        if (isset($this->qrMerchantConfiguration)) {
-            $json['qr_merchant_configuration']           = $this->qrMerchantConfiguration;
         }
         if (isset($this->onlineConfiguration)) {
             $json['online_configuration']                = $this->onlineConfiguration;

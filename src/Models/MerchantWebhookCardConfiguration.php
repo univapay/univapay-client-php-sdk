@@ -91,11 +91,6 @@ class MerchantWebhookCardConfiguration implements \JsonSerializable
     /**
      * @var array
      */
-    private $threeDsSkipEnabled = [];
-
-    /**
-     * @var array
-     */
     private $allowDirectTokenCreation = [];
 
     /**
@@ -560,38 +555,6 @@ class MerchantWebhookCardConfiguration implements \JsonSerializable
     }
 
     /**
-     * Returns Three Ds Skip Enabled.
-     * Allows privileged callers to request 3-D Secure skip mode.
-     */
-    public function getThreeDsSkipEnabled(): ?bool
-    {
-        if (count($this->threeDsSkipEnabled) == 0) {
-            return null;
-        }
-        return $this->threeDsSkipEnabled['value'];
-    }
-
-    /**
-     * Sets Three Ds Skip Enabled.
-     * Allows privileged callers to request 3-D Secure skip mode.
-     *
-     * @maps three_ds_skip_enabled
-     */
-    public function setThreeDsSkipEnabled(?bool $threeDsSkipEnabled): void
-    {
-        $this->threeDsSkipEnabled['value'] = $threeDsSkipEnabled;
-    }
-
-    /**
-     * Unsets Three Ds Skip Enabled.
-     * Allows privileged callers to request 3-D Secure skip mode.
-     */
-    public function unsetThreeDsSkipEnabled(): void
-    {
-        $this->threeDsSkipEnabled = [];
-    }
-
-    /**
      * Returns Allow Direct Token Creation.
      * Allows direct card token creation without hosted capture flows.
      */
@@ -679,7 +642,6 @@ class MerchantWebhookCardConfiguration implements \JsonSerializable
                 'onlyDirectCurrency' => $this->getOnlyDirectCurrency(),
                 'threeDsRequired' => $this->getThreeDsRequired(),
                 'threeDsAddressRequired' => $this->getThreeDsAddressRequired(),
-                'threeDsSkipEnabled' => $this->getThreeDsSkipEnabled(),
                 'allowDirectTokenCreation' => $this->getAllowDirectTokenCreation(),
                 'threeDsPhoneNumberRequired' => $this->getThreeDsPhoneNumberRequired(),
                 'additionalProperties' => $this->additionalProperties
@@ -702,7 +664,6 @@ class MerchantWebhookCardConfiguration implements \JsonSerializable
         'only_direct_currency',
         'three_ds_required',
         'three_ds_address_required',
-        'three_ds_skip_enabled',
         'allow_direct_token_creation',
         'three_ds_phone_number_required'
     ];
@@ -794,9 +755,6 @@ class MerchantWebhookCardConfiguration implements \JsonSerializable
         }
         if (!empty($this->threeDsAddressRequired)) {
             $json['three_ds_address_required']      = $this->threeDsAddressRequired['value'];
-        }
-        if (!empty($this->threeDsSkipEnabled)) {
-            $json['three_ds_skip_enabled']          = $this->threeDsSkipEnabled['value'];
         }
         if (!empty($this->allowDirectTokenCreation)) {
             $json['allow_direct_token_creation']    = $this->allowDirectTokenCreation['value'];

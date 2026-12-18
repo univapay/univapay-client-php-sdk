@@ -5,7 +5,7 @@ Stored transaction token resource. `payment_type` discriminates which variant ap
 
 ## Data Type
 
-`CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken|QrScanTransactionToken|QrMerchantTransactionToken`
+`CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken`
 
 ## Cases
 
@@ -16,8 +16,6 @@ Stored transaction token resource. `payment_type` discriminates which variant ap
 | [`OnlineTransactionToken`](../../../doc/models/online-transaction-token.md) |
 | [`BankTransferTransactionToken`](../../../doc/models/bank-transfer-transaction-token.md) |
 | [`PaidyTransactionToken`](../../../doc/models/paidy-transaction-token.md) |
-| [`QrScanTransactionToken`](../../../doc/models/qr-scan-transaction-token.md) |
-| [`QrMerchantTransactionToken`](../../../doc/models/qr-merchant-transaction-token.md) |
 
 ## CardTransactionToken
 
@@ -240,69 +238,6 @@ $value = PaidyTransactionTokenBuilder::init(
                 ->state('Tokyo')
                 ->build()
         )
-        ->build()
-)
-    ->id('6426bbd2-17bd-41bf-883b-1fe970db48ee')
-    ->storeId('fc264608-9a9e-495e-844e-a08129a81af4')
-    ->email('test@univapay.com')
-    ->active(true)
-    ->mode(TransactionTokenMode::LIVE)
-    ->type(TransactionTokenType::ONE_TIME)
-    ->usageLimit('example')
-    ->confirmed(true)
-    ->metadata(
-        [
-            'customer_id' => 'cust_12345'
-        ]
-    )
-    ->createdOn(DateTimeHelper::fromRfc3339DateTime('2026-04-09T07:35:50Z'))
-    ->updatedOn(DateTimeHelper::fromRfc3339DateTime('2026-04-09T07:35:50Z'))
-    ->lastUsedOn(DateTimeHelper::fromRfc3339DateTime('2026-04-09T07:35:50.000000Z'))
-    ->build();
-```
-
-## QrScanTransactionToken
-
-### Initialization Code
-
-#### Example
-
-```php
-$value = QrScanTransactionTokenBuilder::init(
-    TokenResponseQrScanDataBuilder::init()
-        ->brand('pay_pay')
-        ->build()
-)
-    ->id('6426bbd2-17bd-41bf-883b-1fe970db48ee')
-    ->storeId('fc264608-9a9e-495e-844e-a08129a81af4')
-    ->email('test@univapay.com')
-    ->active(true)
-    ->mode(TransactionTokenMode::LIVE)
-    ->type(TransactionTokenType::ONE_TIME)
-    ->usageLimit('example')
-    ->confirmed(true)
-    ->metadata(
-        [
-            'customer_id' => 'cust_12345'
-        ]
-    )
-    ->createdOn(DateTimeHelper::fromRfc3339DateTime('2026-04-09T07:35:50Z'))
-    ->updatedOn(DateTimeHelper::fromRfc3339DateTime('2026-04-09T07:35:50Z'))
-    ->lastUsedOn(DateTimeHelper::fromRfc3339DateTime('2026-04-09T07:35:50.000000Z'))
-    ->build();
-```
-
-## QrMerchantTransactionToken
-
-### Initialization Code
-
-#### Example
-
-```php
-$value = QrMerchantTransactionTokenBuilder::init(
-    TokenResponseQrMerchantDataBuilder::init()
-        ->qrImageUrl('71001234567890202604141200450')
-        ->brand('pay_pay_merchant')
         ->build()
 )
     ->id('6426bbd2-17bd-41bf-883b-1fe970db48ee')

@@ -72,17 +72,6 @@ class CheckoutSupportedBrandBuilder
     }
 
     /**
-     * Sets qr brand field.
-     *
-     * @param string|null $value
-     */
-    public function qrBrand(?string $value): self
-    {
-        $this->instance->setQrBrand($value);
-        return $this;
-    }
-
-    /**
      * Sets online brand field.
      *
      * @param string|null $value

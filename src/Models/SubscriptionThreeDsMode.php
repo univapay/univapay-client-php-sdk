@@ -26,14 +26,9 @@ class SubscriptionThreeDsMode
 
     public const FORCE = 'force';
 
-    public const SKIP = 'skip';
-
-    public const IF_AVAILABLE = 'if_available';
-
     public const PROVIDED = 'provided';
 
-    private const _ALL_VALUES =
-        [self::NORMAL, self::REQUIRE_, self::FORCE, self::SKIP, self::IF_AVAILABLE, self::PROVIDED];
+    private const _ALL_VALUES = [self::NORMAL, self::REQUIRE_, self::FORCE, self::PROVIDED];
 
     /**
      * Ensures that all the given values are present in this Enum.

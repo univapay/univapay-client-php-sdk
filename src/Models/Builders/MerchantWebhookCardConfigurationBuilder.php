@@ -319,26 +319,6 @@ class MerchantWebhookCardConfigurationBuilder
     }
 
     /**
-     * Sets three ds skip enabled field.
-     *
-     * @param bool|null $value
-     */
-    public function threeDsSkipEnabled(?bool $value): self
-    {
-        $this->instance->setThreeDsSkipEnabled($value);
-        return $this;
-    }
-
-    /**
-     * Unsets three ds skip enabled field.
-     */
-    public function unsetThreeDsSkipEnabled(): self
-    {
-        $this->instance->unsetThreeDsSkipEnabled();
-        return $this;
-    }
-
-    /**
      * Sets allow direct token creation field.
      *
      * @param bool|null $value

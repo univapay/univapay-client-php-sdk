@@ -228,10 +228,9 @@ class TransactionHistoryUserData implements \JsonSerializable
     /**
      * Returns Brand.
      * Raw brand identifier for the payment method. Present for every payment type; the value set is
-     * payment-type-specific (e.g. card brands for `card`/`apple_pay`, QR brands for
-     * `qr_scan`/`qr_merchant`, online-wallet brands for `online`, convenience-store brands for `konbini`,
-     * `paidy` for `paidy` rows). Nullable for `qr_scan`, `qr_merchant`, and `online`; always non-null for
-     * the other types.
+     * payment-type-specific (e.g. card brands for `card`/`apple_pay`, online-wallet brands for `online`,
+     * convenience-store brands for `konbini`, `paidy` for `paidy` rows). Nullable for `online`; always non-
+     * null for the other types.
      */
     public function getBrand(): ?string
     {
@@ -244,10 +243,9 @@ class TransactionHistoryUserData implements \JsonSerializable
     /**
      * Sets Brand.
      * Raw brand identifier for the payment method. Present for every payment type; the value set is
-     * payment-type-specific (e.g. card brands for `card`/`apple_pay`, QR brands for
-     * `qr_scan`/`qr_merchant`, online-wallet brands for `online`, convenience-store brands for `konbini`,
-     * `paidy` for `paidy` rows). Nullable for `qr_scan`, `qr_merchant`, and `online`; always non-null for
-     * the other types.
+     * payment-type-specific (e.g. card brands for `card`/`apple_pay`, online-wallet brands for `online`,
+     * convenience-store brands for `konbini`, `paidy` for `paidy` rows). Nullable for `online`; always non-
+     * null for the other types.
      *
      * @maps brand
      */
@@ -259,10 +257,9 @@ class TransactionHistoryUserData implements \JsonSerializable
     /**
      * Unsets Brand.
      * Raw brand identifier for the payment method. Present for every payment type; the value set is
-     * payment-type-specific (e.g. card brands for `card`/`apple_pay`, QR brands for
-     * `qr_scan`/`qr_merchant`, online-wallet brands for `online`, convenience-store brands for `konbini`,
-     * `paidy` for `paidy` rows). Nullable for `qr_scan`, `qr_merchant`, and `online`; always non-null for
-     * the other types.
+     * payment-type-specific (e.g. card brands for `card`/`apple_pay`, online-wallet brands for `online`,
+     * convenience-store brands for `konbini`, `paidy` for `paidy` rows). Nullable for `online`; always non-
+     * null for the other types.
      */
     public function unsetBrand(): void
     {

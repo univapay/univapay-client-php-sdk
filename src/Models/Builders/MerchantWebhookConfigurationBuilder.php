@@ -22,8 +22,6 @@ use UnivaPay\Models\MerchantWebhookInstallmentPlanConfiguration;
 use UnivaPay\Models\MerchantWebhookMoneyAmount;
 use UnivaPay\Models\MerchantWebhookOnlineConfiguration;
 use UnivaPay\Models\MerchantWebhookPaidyConfiguration;
-use UnivaPay\Models\MerchantWebhookQrMerchantConfiguration;
-use UnivaPay\Models\MerchantWebhookQrScanConfiguration;
 use UnivaPay\Models\MerchantWebhookRecurringTokenConfiguration;
 use UnivaPay\Models\MerchantWebhookSecurityConfiguration;
 use UnivaPay\Models\MerchantWebhookSubscriptionConfiguration;
@@ -342,17 +340,6 @@ class MerchantWebhookConfigurationBuilder
     }
 
     /**
-     * Sets qr scan configuration field.
-     *
-     * @param MerchantWebhookQrScanConfiguration|null $value
-     */
-    public function qrScanConfiguration(?MerchantWebhookQrScanConfiguration $value): self
-    {
-        $this->instance->setQrScanConfiguration($value);
-        return $this;
-    }
-
-    /**
      * Sets convenience configuration field.
      *
      * @param MerchantWebhookConvenienceConfiguration|null $value
@@ -371,17 +358,6 @@ class MerchantWebhookConfigurationBuilder
     public function paidyConfiguration(?MerchantWebhookPaidyConfiguration $value): self
     {
         $this->instance->setPaidyConfiguration($value);
-        return $this;
-    }
-
-    /**
-     * Sets qr merchant configuration field.
-     *
-     * @param MerchantWebhookQrMerchantConfiguration|null $value
-     */
-    public function qrMerchantConfiguration(?MerchantWebhookQrMerchantConfiguration $value): self
-    {
-        $this->instance->setQrMerchantConfiguration($value);
         return $this;
     }
 

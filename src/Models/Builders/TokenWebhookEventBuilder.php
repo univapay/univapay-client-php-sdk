@@ -16,8 +16,6 @@ use UnivaPay\Models\CardTransactionToken;
 use UnivaPay\Models\KonbiniTransactionToken;
 use UnivaPay\Models\OnlineTransactionToken;
 use UnivaPay\Models\PaidyTransactionToken;
-use UnivaPay\Models\QrMerchantTransactionToken;
-use UnivaPay\Models\QrScanTransactionToken;
 use UnivaPay\Models\TokenWebhookEvent;
 
 /**
@@ -61,7 +59,7 @@ class TokenWebhookEventBuilder
     /**
      * Sets data field.
      *
-     * @param CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken|QrScanTransactionToken|QrMerchantTransactionToken|null $value
+     * @param CardTransactionToken|KonbiniTransactionToken|OnlineTransactionToken|BankTransferTransactionToken|PaidyTransactionToken|null $value
      */
     public function data($value): self
     {

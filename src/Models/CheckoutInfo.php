@@ -62,11 +62,6 @@ class CheckoutInfo implements \JsonSerializable
     private $checkoutConfiguration;
 
     /**
-     * @var CheckoutQrScanConfiguration|null
-     */
-    private $qrScanConfiguration;
-
-    /**
      * @var CheckoutConvenienceConfiguration|null
      */
     private $convenienceConfiguration;
@@ -280,26 +275,6 @@ class CheckoutInfo implements \JsonSerializable
     public function setCheckoutConfiguration(?CheckoutEcConfiguration $checkoutConfiguration): void
     {
         $this->checkoutConfiguration = $checkoutConfiguration;
-    }
-
-    /**
-     * Returns Qr Scan Configuration.
-     * QR-scan (CPM) payment settings applied to checkout.
-     */
-    public function getQrScanConfiguration(): ?CheckoutQrScanConfiguration
-    {
-        return $this->qrScanConfiguration;
-    }
-
-    /**
-     * Sets Qr Scan Configuration.
-     * QR-scan (CPM) payment settings applied to checkout.
-     *
-     * @maps qr_scan_configuration
-     */
-    public function setQrScanConfiguration(?CheckoutQrScanConfiguration $qrScanConfiguration): void
-    {
-        $this->qrScanConfiguration = $qrScanConfiguration;
     }
 
     /**
@@ -537,7 +512,6 @@ class CheckoutInfo implements \JsonSerializable
                 'installmentsConfiguration' => $this->installmentsConfiguration,
                 'subscriptionPlanConfiguration' => $this->subscriptionPlanConfiguration,
                 'checkoutConfiguration' => $this->checkoutConfiguration,
-                'qrScanConfiguration' => $this->qrScanConfiguration,
                 'convenienceConfiguration' => $this->convenienceConfiguration,
                 'paidyConfiguration' => $this->paidyConfiguration,
                 'paidyPublicKey' => $this->getPaidyPublicKey(),
@@ -561,7 +535,6 @@ class CheckoutInfo implements \JsonSerializable
         'installments_configuration',
         'subscription_plan_configuration',
         'checkout_configuration',
-        'qr_scan_configuration',
         'convenience_configuration',
         'paidy_configuration',
         'paidy_public_key',
@@ -645,9 +618,6 @@ class CheckoutInfo implements \JsonSerializable
         }
         if (isset($this->checkoutConfiguration)) {
             $json['checkout_configuration']                 = $this->checkoutConfiguration;
-        }
-        if (isset($this->qrScanConfiguration)) {
-            $json['qr_scan_configuration']                  = $this->qrScanConfiguration;
         }
         if (isset($this->convenienceConfiguration)) {
             $json['convenience_configuration']              = $this->convenienceConfiguration;

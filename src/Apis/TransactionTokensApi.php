@@ -88,8 +88,7 @@ class TransactionTokensApi extends BaseApi
             ->throwErrorOn('0', ErrorType::initWithErrorTemplate('HTTP {$statusCode}: {$response.body#/code}'))
             ->typeGroup('oneOf{paymentType}(CardTransactionToken{card},KonbiniTransactionToken{konbini},Onl' .
             'ineTransactionToken{online},BankTransferTransactionToken{bankTransfer},PaidyTransac' .
-            'tionToken{paidy},QrScanTransactionToken{qrScan},QrMerchantTransactionToken{qrMercha' .
-            'nt})')
+            'tionToken{paidy})')
             ->returnApiResponse();
 
         return $this->execute($_reqBuilder, $_resHandler);
@@ -330,8 +329,7 @@ class TransactionTokensApi extends BaseApi
             ->throwErrorOn('0', ErrorType::initWithErrorTemplate('HTTP {$statusCode}: {$response.body#/code}'))
             ->typeGroup('oneOf{paymentType}(CardTransactionToken{card},KonbiniTransactionToken{konbini},Onl' .
             'ineTransactionToken{online},BankTransferTransactionToken{bankTransfer},PaidyTransac' .
-            'tionToken{paidy},QrScanTransactionToken{qrScan},QrMerchantTransactionToken{qrMercha' .
-            'nt})')
+            'tionToken{paidy})')
             ->returnApiResponse();
 
         return $this->execute($_reqBuilder, $_resHandler);
@@ -418,8 +416,7 @@ class TransactionTokensApi extends BaseApi
             ->throwErrorOn('0', ErrorType::initWithErrorTemplate('HTTP {$statusCode}: {$response.body#/code}'))
             ->typeGroup('oneOf{paymentType}(CardTransactionToken{card},KonbiniTransactionToken{konbini},Onl' .
             'ineTransactionToken{online},BankTransferTransactionToken{bankTransfer},PaidyTransac' .
-            'tionToken{paidy},QrScanTransactionToken{qrScan},QrMerchantTransactionToken{qrMercha' .
-            'nt})')
+            'tionToken{paidy})')
             ->returnApiResponse();
 
         return $this->execute($_reqBuilder, $_resHandler);

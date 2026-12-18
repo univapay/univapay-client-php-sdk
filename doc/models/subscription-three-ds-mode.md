@@ -14,8 +14,6 @@
 | `NORMAL` |
 | `REQUIRE_` |
 | `FORCE` |
-| `SKIP` |
-| `IF_AVAILABLE` |
 | `PROVIDED` |
 
 ## Example
@@ -23,6 +21,6 @@
 ```php
 use UnivaPay\Models\SubscriptionThreeDsMode;
 
-$subscriptionThreeDsMode = SubscriptionThreeDsMode::IF_AVAILABLE;
+$subscriptionThreeDsMode = SubscriptionThreeDsMode::FORCE;
 ```
 

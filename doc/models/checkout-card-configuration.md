@@ -28,7 +28,6 @@ Card payment settings applied to checkout.
 | `allowDirectTokenCreation` | `?bool` | Optional | Whether direct card token creation is allowed without a hosted capture flow. | getAllowDirectTokenCreation(): ?bool | setAllowDirectTokenCreation(?bool allowDirectTokenCreation): void |
 | `threeDsRequired` | `?bool` | Optional | Whether 3-D Secure is required for eligible card flows. | getThreeDsRequired(): ?bool | setThreeDsRequired(?bool threeDsRequired): void |
 | `threeDsAddressRequired` | `?bool` | Optional | Whether billing address data is required when running 3-D Secure. | getThreeDsAddressRequired(): ?bool | setThreeDsAddressRequired(?bool threeDsAddressRequired): void |
-| `threeDsSkipEnabled` | `?bool` | Optional | Whether privileged callers may request a 3-D Secure skip. | getThreeDsSkipEnabled(): ?bool | setThreeDsSkipEnabled(?bool threeDsSkipEnabled): void |
 | `threeDsPhoneNumberRequired` | `?bool` | Optional | Whether a phone number is required when running 3-D Secure. | getThreeDsPhoneNumberRequired(): ?bool | setThreeDsPhoneNumberRequired(?bool threeDsPhoneNumberRequired): void |
 | `additionalProperties` | `array<string, array>` | Optional | - | findAdditionalProperty(string key): array | additionalProperty(string key, array value): void |
 
@@ -49,7 +48,6 @@ $checkoutCardConfiguration = CheckoutCardConfigurationBuilder::init()
     ->allowDirectTokenCreation(true)
     ->threeDsRequired(false)
     ->threeDsAddressRequired(false)
-    ->threeDsSkipEnabled(false)
     ->threeDsPhoneNumberRequired(true)
     ->additionalProperty('exampleAdditionalProperty', ApiHelper::deserialize('{"key1":"val1","key2":"val2"}'))
     ->build();

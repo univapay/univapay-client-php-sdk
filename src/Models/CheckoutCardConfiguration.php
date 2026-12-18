@@ -96,11 +96,6 @@ class CheckoutCardConfiguration implements \JsonSerializable
     /**
      * @var bool|null
      */
-    private $threeDsSkipEnabled;
-
-    /**
-     * @var bool|null
-     */
     private $threeDsPhoneNumberRequired;
 
     /**
@@ -487,26 +482,6 @@ class CheckoutCardConfiguration implements \JsonSerializable
     }
 
     /**
-     * Returns Three Ds Skip Enabled.
-     * Whether privileged callers may request a 3-D Secure skip.
-     */
-    public function getThreeDsSkipEnabled(): ?bool
-    {
-        return $this->threeDsSkipEnabled;
-    }
-
-    /**
-     * Sets Three Ds Skip Enabled.
-     * Whether privileged callers may request a 3-D Secure skip.
-     *
-     * @maps three_ds_skip_enabled
-     */
-    public function setThreeDsSkipEnabled(?bool $threeDsSkipEnabled): void
-    {
-        $this->threeDsSkipEnabled = $threeDsSkipEnabled;
-    }
-
-    /**
      * Returns Three Ds Phone Number Required.
      * Whether a phone number is required when running 3-D Secure.
      */
@@ -551,7 +526,6 @@ class CheckoutCardConfiguration implements \JsonSerializable
                 'allowDirectTokenCreation' => $this->allowDirectTokenCreation,
                 'threeDsRequired' => $this->threeDsRequired,
                 'threeDsAddressRequired' => $this->threeDsAddressRequired,
-                'threeDsSkipEnabled' => $this->threeDsSkipEnabled,
                 'threeDsPhoneNumberRequired' => $this->threeDsPhoneNumberRequired,
                 'additionalProperties' => $this->additionalProperties
             ]
@@ -574,7 +548,6 @@ class CheckoutCardConfiguration implements \JsonSerializable
         'allow_direct_token_creation',
         'three_ds_required',
         'three_ds_address_required',
-        'three_ds_skip_enabled',
         'three_ds_phone_number_required'
     ];
 
@@ -668,9 +641,6 @@ class CheckoutCardConfiguration implements \JsonSerializable
         }
         if (isset($this->threeDsAddressRequired)) {
             $json['three_ds_address_required']      = $this->threeDsAddressRequired;
-        }
-        if (isset($this->threeDsSkipEnabled)) {
-            $json['three_ds_skip_enabled']          = $this->threeDsSkipEnabled;
         }
         if (isset($this->threeDsPhoneNumberRequired)) {
             $json['three_ds_phone_number_required'] = $this->threeDsPhoneNumberRequired;
